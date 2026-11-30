@@ -1,25 +1,60 @@
 <!doctype html>
-<html>
+<html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>Zikirmatik preview</title>
+<title>Zikirmatik</title>
 <style>
   @font-face { font-family: Amiri; src: url('app/src/main/assets/fonts/amiri.ttf'); }
-  body { margin:0; background:#111; display:flex; justify-content:center; }
+  body { margin:0; background:#111; display:flex; flex-direction:column; align-items:center; min-height:100vh; }
   canvas { display:block; }
+  .topbar { width:576px; max-width:100%; display:flex; justify-content:flex-end; gap:8px; padding:10px 12px; box-sizing:border-box; background:#111; }
+  .lang-btn { font:600 14px system-ui,sans-serif; color:#C9BCA6; background:#222; border:1px solid #3a352a; border-radius:20px; padding:6px 14px; cursor:pointer; }
+  .lang-btn.active { background:#7C5514; color:#FFF3D6; border-color:#E7B85A; }
+  .bottombar { width:576px; max-width:100%; display:flex; justify-content:center; padding:12px; box-sizing:border-box; background:#111; }
+  .tg-btn { display:inline-flex; align-items:center; gap:8px; font:600 14px system-ui,sans-serif; color:#FFF3D6; background:#233; text-decoration:none; border:1px solid #3a352a; border-radius:20px; padding:8px 18px; }
+  .tg-btn:hover { background:#7C5514; }
 </style>
 </head>
 <body>
+<div class="topbar">
+  <button class="lang-btn" id="lang-tr" onclick="setLang('tr')">🇹🇷 Türkçe</button>
+  <button class="lang-btn" id="lang-en" onclick="setLang('en')">🇬🇧 English</button>
+</div>
 <canvas id="c" width="576" height="1024"></canvas>
+<div class="bottombar">
+  <a class="tg-btn" href="https://t.me/yeb_dbm" target="_blank" rel="noopener">✉️ Telegram</a>
+</div>
 <script>
 const params = new URLSearchParams(location.hash.slice(1) || location.search.slice(1));
 window.addEventListener('hashchange', () => location.reload());
 let count = Math.max(0, Math.min(100, parseInt(params.get('count')||'0')));
 const ctx = document.getElementById('c').getContext('2d');
 const NAMES=['SubhanAllah','Alhamdulillah','Allahu Akbar'];
-const TRANS=['Glory be to Allah','All praise is due to Allah','Allah is the Greatest'];
-const ARAB=['سُبْحَانَ اللهِ','الْحَمْدُ لِلّٰهِ','اللهُ أَكْبَرُ'];
+const TRANS={
+ en:['Glory be to Allah','All praise is due to Allah','Allah is the Greatest'],
+ tr:['Allah\'ı tenzih ederim','Bütün övgüler Allah\'ındır','Allah en büyüktür']};
+const HADITH_TXT={
+ en:['There is no god but Allah alone, with no partner.','His is the dominion and His is the praise, and He has power over all things.','His sins are forgiven','even if they are like the foam of the sea'],
+ tr:['Allah\'tan başka ilah yoktur, O\'nun ortağı yoktur.','Mülk O\'nundur, hamd O\'nundur, O her şeye kadirdir.','Onun günahları bağışlanır','deniz köpüğü kadar çok olsa bile']};
+const UI={
+ en:{hadithRef:'Sahih Muslim 597',tapAgain:'Tap to start again',complete:'DHIKR COMPLETE',the100:'THE 100TH',light:'Light',
+     tasbih:'TASBIH',hint1:'Every tasbih',hint2:'lightens your load',sins:'S I N S',auto:'AUTO',reset:'RESET',dlgTitle:'Reset counter?',dlgOk:'Yes',dlgNo:'No'},
+ tr:{hadithRef:'Sahih Müslim 597',tapAgain:'Baştan başlamak için dokun',complete:'ZİKİR TAMAMLANDI',the100:'YÜZÜNCÜ',
+     light:'Nur',tasbih:'TESBİH',hint1:'Her tesbih',hint2:'yükünüzü hafifletir',sins:'GÜNAH',auto:'OTO',reset:'SIFIRLA',dlgTitle:'Sayaç sıfırlansın mı?',dlgOk:'Evet',dlgNo:'Hayır'}};
 const MATN=['Lapis Lazuli','Kuka Wood','Amber','Jade','Pearl','Oltu Stone','Silver','Gold','Crystal'];
+const MATN_TR=['Lapis Lazuli','Kuka Ağacı','Kehribar','Yeşim Taşı','İnci','Oltu Taşı','Gümüş','Altın','Kristal'];
+let LANG='tr';
+function setLang(l){
+ LANG=l;
+ document.documentElement.lang=l;
+ try{localStorage.setItem('zikirmatik.lang',l);}catch(e){}
+ document.getElementById('lang-tr').classList.toggle('active',l==='tr');
+ document.getElementById('lang-en').classList.toggle('active',l==='en');
+}
+(function initLang(){
+ let saved=null;try{saved=localStorage.getItem('zikirmatik.lang');}catch(e){}
+ setLang(saved==='en'?'en':'tr');
+})();
 const MAT=[
   ['#12348C','#5D87E8','#060C2E'],['#5A2B18','#B87B4C','#230D06'],['#B85A0E','#FFA53C','#5A2002'],
   ['#128A5A','#6EE0A8','#042E1E'],['#D8D8DF','#FFFFFF','#888890'],['#1A1A20','#5A5A66','#050508'],
@@ -92,19 +127,19 @@ function render(now){
  }
 
  // header
- text('Sahih Muslim 597',288,106,18,'#B8AEA0',false,false,0);
+ text(UI[LANG].hadithRef,288,106,18,'#B8AEA0',false,false,0);
  if(count===100&&now-finalAt>1400){
   img('hadith',288,175);
-  text('There is no god but Allah alone, with no partner.',288,250,14,'#D8CBB4',false,false,0);
-  text('His is the dominion and His is the praise, and He has power over all things.',288,272,14,'#D8CBB4',false,false,0);
+  text(HADITH_TXT[LANG][0],288,250,14,'#D8CBB4',false,false,0);
+  text(HADITH_TXT[LANG][1],288,272,14,'#D8CBB4',false,false,0);
   img('forgiven',288,315);
-  text('His sins are forgiven',288,360,28,'#FFFFFF',true,false,0);
-  text('even if they are like the foam of the sea',288,390,15,'#C9BCA6',false,false,0);
+  text(HADITH_TXT[LANG][2],288,360,28,'#FFFFFF',true,false,0);
+  text(HADITH_TXT[LANG][3],288,390,15,'#C9BCA6',false,false,0);
  }else{
   const ph=count===100?2:Math.min(2,Math.floor(count/33));
   img('arabic_'+(ph+1),288,172);
   text(NAMES[ph],288,272,36,'#FFFFFF',true,false,0);
-  text(TRANS[ph],288,302,19,'#B7AEA0',false,false,0);
+  text(TRANS[LANG][ph],288,302,19,'#B7AEA0',false,false,0);
   text(count===100?'100':String(count%33),288,352,74,accent,true,false,count===100?18:0);
   if(count<100){ctx.font='700 74px Arial';const nw=ctx.measureText(String(count%33)).width;
    ctx.font='24px Arial';ctx.fillStyle='#9C9386';ctx.textAlign='left';ctx.fillText('/33',288+nw/2+6,352);}
@@ -156,23 +191,23 @@ function render(now){
  bead(226,646,14,c,mat===9);
  ctx.globalAlpha=.45;ctx.strokeStyle=accent;ctx.lineWidth=1;
  ctx.beginPath();ctx.moveTo(268,608);ctx.lineTo(330,608);ctx.stroke();ctx.globalAlpha=1;
- if(count===100){text('DHIKR COMPLETE',390,594,13,'#C6BBA6',false,false,0);text('Tap to start again',390,624,22,'#FFFFFF',true,false,0);}
- else if(mat===8&&count>=99){text('THE 100TH',390,594,13,'#C6BBA6',false,false,0);text('Light',390,624,22,'#FFFFFF',true,false,0);}
+ if(count===100){text(UI[LANG].complete,390,594,13,'#C6BBA6',false,false,0);text(UI[LANG].tapAgain,390,624,22,'#FFFFFF',true,false,0);}
+ else if(mat===8&&count>=99){text(UI[LANG].the100,390,594,13,'#C6BBA6',false,false,0);text(UI[LANG].light,390,624,22,'#FFFFFF',true,false,0);}
  else{
-  text('TASBIH '+(mat+1)+' / 9',390,594,13,'#C6BBA6',false,false,0);text(MATN[mat],390,624,22,'#FFFFFF',true,false,0);
-  if(count<=4){text('Every tasbih',390,656,16,'#FFFFFF',true,false,0);text('lightens your load',390,678,16,'#FFFFFF',true,false,0);}
+  text(UI[LANG].tasbih+' '+(mat+1)+' / 9',390,594,13,'#C6BBA6',false,false,0);text(LANG==='tr'?MATN_TR[mat]:MATN[mat],390,624,22,'#FFFFFF',true,false,0);
+  if(count<=4){text(UI[LANG].hint1,390,656,16,'#FFFFFF',true,false,0);text(UI[LANG].hint2,390,678,16,'#FFFFFF',true,false,0);}
  }
 
- // sins
- if(count!==100){
+ // sins + figure share burden/lift so the plate and the man move together
  const burden=count>=99?0:(99-count)/99,lift=lerp(-70,0,burden);
+ if(count!==100){
  const visible=count>=99?0:Math.round(pile.length*(99-count)/99);
  for(let i=0;i<visible;i++)bead(pile[i][0],pile[i][1]+lift,5,['#1C1B26','#55515F','#07070C'],false);
  const plate=ctx.createLinearGradient(95,822+lift,375,842+lift);
  plate.addColorStop(0,'#F6D98A');plate.addColorStop(.5,'#A9741F');plate.addColorStop(1,'#F0C86C');
  ctx.fillStyle='#6B4A10';ctx.beginPath();ctx.ellipse(235,838+lift,140,17,0,0,7);ctx.fill();
  ctx.fillStyle=plate;ctx.beginPath();ctx.ellipse(235,828+lift,140,15,0,0,7);ctx.fill();
- text('S I N S',235,843+lift,13,'#4A3210',true,false,0);
+ text(UI[LANG].sins,235,843+lift,13,'#4A3210',true,false,0);
  }
 
  // figure
@@ -245,7 +280,7 @@ function render(now){
  if(autoOn){ctx.fillRect(455,101,5,18);ctx.fillRect(464,101,5,18);}
  else{ctx.beginPath();ctx.moveTo(457,100);ctx.lineTo(457,120);ctx.lineTo(473,110);ctx.closePath();ctx.fill();}
  ctx.strokeStyle=accent;ctx.lineWidth=3;ctx.beginPath();ctx.arc(524,112,12,.6,5.66);ctx.stroke();
- text('AUTO',462,152,12,'#B8AEA0',false,false,0);text('RESET',524,152,12,'#B8AEA0',false,false,0);
+ text(UI[LANG].auto,462,152,12,'#B8AEA0',false,false,0);text(UI[LANG].reset,524,152,12,'#B8AEA0',false,false,0);
 }
 function frame(){render(performance.now());requestAnimationFrame(frame);}
 function tick(){ if(count<100){count++;if(count===100)finalAt=performance.now();
