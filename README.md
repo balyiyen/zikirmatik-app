@@ -1,12 +1,16 @@
 # Zikirmatik
 
-Videodaki tasbih/zikirmatik deneyiminin **Android** ve **tarayıcı** sürümü. Hazır APK: **`Zikirmatik-v1.0.apk`** (direkt telefona kurulabilir, imzalı release sürüm).
+Videodaki tasbih/zikirmatik deneyiminin **Android** ve **tarayıcı** sürümü. Hazır APK: **`Zikirmatik.apk`** (v1.1, imzalı release; doğrudan telefona kurulabilir).
 
 ## Ekran görüntüleri
 
-| Başlangıç (altın) | Yeşil tema | Mavi tema | 100. zikir |
-|---|---|---|---|
-| ![Başlangıç](docs/shot-0.png) | ![Yeşil](docs/shot-2.png) | ![Mavi](docs/shot-3.png) | ![100. zikir](docs/shot-4.png) |
+| Başlangıç (altın) | Kuka / kehribar | Yeşil tema | Mavi tema | 100. zikir |
+|---|---|---|---|---|
+| ![Başlangıç](docs/shot-0.png) | ![Boncuklar](docs/shot-1.png) | ![Yeşil](docs/shot-2.png) | ![Mavi](docs/shot-3.png) | ![100. zikir](docs/shot-4.png) |
+
+| Sol menü | Güncelleme | Hakkında |
+|---|---|---|
+| ![Menü](docs/menu.png) | ![Güncelleme](docs/update.png) | ![Hakkında](docs/about.png) |
 
 ## Özellikler
 - 33 SubhanAllah → 33 Alhamdulillah → 33 Allahu Akbar, video sırası ve renk temalarıyla (altın / yeşil / mavi).
@@ -18,13 +22,24 @@ Videodaki tasbih/zikirmatik deneyiminin **Android** ve **tarayıcı** sürümü.
 - Sayaç SharedPreferences ile kaydedilir; uygulama yeniden açıldığında kaldığı yerden devam eder.
 - 100'e ulaşınca ekrana dokunmak yeni tur başlatır.
 
+## Sol menü (☰)
+Sol üstteki üç çizgi menüyü açar:
+
+- **Güncelleme** — GitHub'daki `Zikirmatik.apk` dosyasının özeti (git blob SHA-1), kurulu APK'nın özetiyle karşılaştırılır. Yeni sürüm varsa **APK'yı indir** → **Kur** adımlarıyla uygulama kendini günceller; elle indirme gerekmez. Ağ yoksa "Kontrol başarısız" gösterilir.
+- **Hakkında** — sürüm, GitHub ve Telegram bağlantıları.
+
+Güncelleme kontrolü `api.github.com/repos/balyiyen/zikirmatik-app/contents/Zikirmatik.apk` adresini kullanır (token yok, saatte 60 istek sınırı; normal kullanımda yeterli). İlk kurulumda Android "Bilinmeyen kaynaklardan yükleme" iznini bir kez sorar.
+
 ## Kurulum
-`Zikirmatik-v1.0.apk` dosyasını telefona kopyalayıp açın; "Bilinmeyen kaynaklardan yükleme" izni gerekebilir.
+`Zikirmatik.apk` dosyasını telefona kopyalayıp açın; "Bilinmeyen kaynaklardan yükleme" izni gerekebilir.
+
+📌 Daha önceki **v1.0** kuruluysa o sürümde güncelleme kontrolü yok; bir kez bu APK'yı elle kurun, sonraki sürümler uygulama içinden gelir.
 
 ## PC'de çalıştırma
 `Zikirmatik-PC.bat` dosyasına çift tıklayın; uygulamanın aynı arayüzü tarayıcıda açılır. Ekrana tıklayarak sayacı artırabilir, AUTO/RESET düğmelerini kullanabilirsiniz.
 
 - Sağ üstteki dil düğmesiyle **🇹🇷 Türkçe / 🇬🇧 English** arasında geçiş yapılır (tercih tarayıcıda saklanır).
+- Sol üstteki **☰** menü PC sürümünde de var; **Güncelleme** GitHub'daki APK'ya göre yeni sürüm olup olmadığını söyler.
 - `Zikirmatik-PC.html#count=0`, `#count=31`, `#count=100` adresleriyle belirli durumları doğrudan görebilirsiniz.
 
 ## Yeniden derleme
