@@ -4,7 +4,7 @@
 
 <h1 align="center">Zikirmatik</h1>
 
-<p align="center"><i>33 + 33 + 33 — videodaki tasbih deneyimi.</i></p>
+<p align="center"><i>33 + 33 + 33 — videodaki tesbih deneyimi.</i></p>
 
 <p align="center">
   <img alt="" src="https://img.shields.io/badge/Android-APK-3DDC84?logo=android&logoColor=white&style=flat-square">
@@ -14,7 +14,7 @@
 
 <p align="center"><img src="docs/ayrac.svg" alt="" width="360"></p>
 
-Videodaki tasbih/zikirmatik deneyiminin **Android** ve **tarayıcı** sürümü. Hazır APK: **`Zikirmatik.apk`** (v1.1, imzalı release; doğrudan telefona kurulabilir).
+Videodaki tesbih/zikirmatik deneyiminin **Android** ve **tarayıcı** sürümü. Hazır APK: **`Zikirmatik.apk`** (v1.1, imzalı release; doğrudan telefona kurulabilir).
 
 ## Ekran görüntüleri
 
